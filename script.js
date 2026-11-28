@@ -94,6 +94,7 @@ if (registerForm) {
        
 
 function showLogin() {
+    document.getElementById("auth-section").style.display = "block";
     document.getElementById("register-form").style.display = "none";
     document.getElementById("login-form").style.display = "block";
 }
@@ -134,25 +135,7 @@ document.getElementById("auth-section").style.display = "none";
 
     alert("Welcome to CYBERION!");
 }
-    event.preventDefault();
-
-    const inputs = document.querySelectorAll("#login-form input");
-
-    const email = inputs[0].value.trim();
-    const password = inputs[1].value;
-
-    const { data, error } = await cyberionSupabase.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
-
-    if (error) {
-        alert("Login failed: " + error.message);
-        return;
-    }
-
-    alert("Login successful! Welcome to CYBERION.");
-}
+  
 async function logoutUser() {
     const { error } = await cyberionSupabase.auth.signOut();
 
