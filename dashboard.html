@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERION | Member Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #070b16;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .member-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #0c1426;
+            border-right: 1px solid #1b2d4b;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        .brand {
+            color: #28a9ff;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .sidebar p {
+            color: #8294ad;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin: 7px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #122b4d;
+            color: #35aaff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .topbar span {
+            color: #35aaff;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #102b50, #101a32);
+            border: 1px solid #1d4c7e;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            margin-top: 0;
+            font-size: 26px;
+        }
+
+        .welcome p {
+            color: #b6c7dc;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            margin: 35px 0 18px;
+            font-size: 21px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .dashboard-card {
+            background: #101a2d;
+            border: 1px solid #1d304c;
+            padding: 23px;
+            border-radius: 12px;
+        }
+
+        .dashboard-card h3 {
+            color: #35aaff;
+            margin-top: 0;
+        }
+
+        .dashboard-card p {
+            color: #aab8ca;
+            line-height: 1.6;
+        }
+
+        .dashboard-section {
+            background: #101a2d;
+            border: 1px solid #1d304c;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            scroll-margin-top: 25px;
+        }
+
+        .dashboard-section h2 {
+            color: #35aaff;
+        }
+
+        .muted {
+            color: #aab8ca;
+            line-height: 1.7;
+        }
+
+        .signout {
+            width: 100%;
+            margin-top: 35px;
+            padding: 13px;
+            background: transparent;
+            border: 1px solid #278fd8;
+            color: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .signout:hover {
+            background: #15365b;
+        }
+
+        .home-link {
+            color: #35aaff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 750px) {
+            .member-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .sidebar a {
+                white-space: nowrap;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="member-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">CYBERION</div>
+
+        <p>MEMBER PORTAL</p>
+
+        <nav>
+            <a href="#overview" class="active">Overview</a>
+            <a href="#account">My Account</a>
+            <a href="#divisions">Our Divisions</a>
+            <a href="#subscription">My Subscription</a>
+            <a href="#security">Security</a>
+            <a href="#support">Support</a>
+        </nav>
+
+        <button class="signout" id="logout-button">
+            Sign Out
+        </button>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <h1>Member <span>Dashboard</span></h1>
+            <a href="index.html" class="home-link">Back to Website</a>
+        </div>
+
+
+        <section id="overview">
+
+            <div class="welcome">
+                <h2>Welcome to CYBERION</h2>
+
+                <p>
+                    Your personal gateway to our technology ecosystem.
+                    Manage your account, explore our divisions and
+                    discover the services available to you.
+                </p>
+
+                <p>
+                    Signed in as:
+                    <strong id="user-email">Checking account...</strong>
+                </p>
+            </div>
+
+            <h2 class="section-title">Account Overview</h2>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <h3>My Account</h3>
+                    <p>View and manage your personal account information.</p>
+                    <a href="#account" class="home-link">Open Account</a>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Our Divisions</h3>
+                    <p>Discover the technology divisions of CYBERION.</p>
+                    <a href="#divisions" class="home-link">Explore Divisions</a>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>My Subscription</h3>
+                    <p>View your subscription information and plans.</p>
+                    <a href="#subscription" class="home-link">View Subscription</a>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Support</h3>
+                    <p>Find assistance with your CYBERION account.</p>
+                    <a href="#support" class="home-link">Get Support</a>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section id="account" class="dashboard-section">
+            <h2>My Account</h2>
+            <p class="muted">
+                Your account email:
+                <strong id="account-email">Loading...</strong>
+            </p>
+            <p class="muted">
+                Your personal account management tools will be
+                developed here.
+            </p>
+        </section>
+
+
+        <section id="divisions" class="dashboard-section">
+            <h2>CYBERION Technology Divisions</h2>
+
+            <div class="dashboard-grid">
+                <article class="dashboard-card">
+                    <h3>CYBERION AI</h3>
+                    <p>Artificial intelligence and intelligent solutions.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>CYBERION Software</h3>
+                    <p>Software development and digital applications.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>CYBERION Security</h3>
+                    <p>Digital security and protection solutions.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>CYBERION Cloud</h3>
+                    <p>Cloud technology and infrastructure.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>CYBERION Digital</h3>
+                    <p>Digital services and transformation.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>CYBERION Innovation</h3>
+                    <p>Research, innovation and emerging technologies.</p>
+                </article>
+            </div>
+        </section>
+
+
+        <section id="subscription" class="dashboard-section">
+            <h2>My Subscription</h2>
+            <p class="muted">
+                Your subscription management area will appear here.
+                Subscription plans and payments are not yet connected.
+            </p>
+        </section>
+
+
+        <section id="security" class="dashboard-section">
+            <h2>Account Security</h2>
+            <p class="muted">
+                Security management tools will be introduced here.
+            </p>
+        </section>
+
+
+        <section id="support" class="dashboard-section">
+            <h2>CYBERION Support</h2>
+            <p class="muted">
+                Need assistance? Our account support area will be
+                developed here.
+            </p>
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const SUPABASE_URL = "https://safxhgqhxwscymoudans.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_Ow-EA_qXKAPCzAOjauYQGQ_urNQgtk8";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    async function checkUser() {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById("user-email").textContent =
+            data.user.email || "Account verified";
+
+        document.getElementById("account-email").textContent =
+            data.user.email || "Not available";
+    }
+
+    checkUser();
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            alert("Sign out failed. Please try again.");
+            return;
+        }
+
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>
