@@ -279,17 +279,39 @@
         </section>
 
 
-        <section id="account" class="dashboard-section">
-            <h2>My Account</h2>
-            <p class="muted">
-                Your account email:
-                <strong id="account-email">Loading...</strong>
-            </p>
-            <p class="muted">
-                Your personal account management tools will be
-                developed here.
-            </p>
-        </section>
+       <section id="account" class="dashboard-section">
+    <h2>My Account</h2>
+
+    <p class="muted">
+        Manage your personal CYBERION account information.
+    </p>
+
+    <div class="dashboard-card">
+        <label for="profile-name">Full Name</label>
+        <input
+            type="text"
+            id="profile-name"
+            placeholder="Enter your full name"
+        >
+
+        <br><br>
+
+        <label for="account-email">Registered Email Address</label>
+        <input
+            type="email"
+            id="account-email"
+            readonly
+        >
+
+        <br><br>
+
+        <button type="button" id="save-profile-button">
+            Save Changes
+        </button>
+
+        <p id="profile-message" class="muted"></p>
+    </div>
+</section>
 
 
         <section id="divisions" class="dashboard-section">
@@ -371,21 +393,35 @@
         SUPABASE_KEY
     );
 
-    async function checkUser() {
-        const { data, error } = await supabaseClient.auth.getUser();
+   
+document.getElementById("save-profile-button").addEventListener("click", async () => {
+    const fullName = document.getElementById("profile-name").value.trim();
+    const message = document.getElementById("profile-message");
+    const saveButton = document.getElementById("save-profile-button");
 
-        if (error || !data.user) {
-            window.location.href = "login.html";
-            return;
-        }
-
-        document.getElementById("user-email").textContent =
-            data.user.email || "Account verified";
-
-        document.getElementById("account-email").textContent =
-            data.user.email || "Not available";
+    if (!fullName) {
+        message.textContent = "Please enter your full name.";
+        return;
     }
 
+    saveButton.disabled = true;
+    message.textContent = "Saving your changes...";
+
+    const { error } = await supabaseClient.auth.updateUser({
+        data: {
+            full_name: fullName
+        }
+    });
+
+    saveButton.disabled = false;
+
+    if (error) {
+        message.textContent = "Update failed: " + error.message;
+        return;
+    }
+
+    message.textContent = "Your profile has been updated successfully!";
+});
     checkUser();
 
     document.getElementById("logout-button").addEventListener("click", async () => {
@@ -397,7 +433,25 @@
         }
 
         window.location.href = "login.html";
-    });
+    });async function checkUser() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const user = data.user;
+
+    document.getElementById("user-email").textContent =
+        user.email || "Account verified";
+
+    document.getElementById("account-email").value =
+        user.email || "";
+
+    document.getElementById("profile-name").value =
+        user.user_metadata?.full_name || "";
+}
 </script>
 
 </body>
