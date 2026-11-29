@@ -409,13 +409,60 @@
 </section>
 
 
-        <section id="support" class="dashboard-section">
-            <h2>CYBERION Support</h2>
-            <p class="muted">
-                Need assistance? Our account support area will be
-                developed here.
-            </p>
-        </section>
+   <section id="support" class="dashboard-section">
+    <h2>CYBERION Support Centre</h2>
+    <p class="muted">
+        Need assistance? Submit a support request and track its progress here.
+    </p>
+
+    <div class="dashboard-card">
+        <h3>Submit a Support Request</h3>
+
+        <label for="support-category">Support Category</label>
+        <select id="support-category">
+            <option value="Account">Account</option>
+            <option value="Login">Login</option>
+            <option value="Billing">Billing</option>
+            <option value="Technical">Technical</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br><br>
+
+        <label for="support-subject">Subject</label>
+        <input
+            type="text"
+            id="support-subject"
+            placeholder="Briefly describe your issue"
+            maxlength="120"
+        >
+
+        <br><br>
+
+        <label for="support-message">Describe Your Issue</label>
+        <textarea
+            id="support-message"
+            placeholder="Explain how we can help you..."
+            rows="5"
+            maxlength="3000"
+        ></textarea>
+
+        <br><br>
+
+        <button type="button" id="submit-ticket-button">
+            Submit Support Request
+        </button>
+
+        <p id="support-message-status" class="muted"></p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>My Support Requests</h3>
+        <div id="support-ticket-list">
+            <p class="muted">Your support requests will appear here.</p>
+        </div>
+    </div>
+</section>    
 
     </main>
 
@@ -536,6 +583,118 @@ document.getElementById("save-profile-button").addEventListener("click", async (
         button.disabled = false;
     }
 });  
+// CYBERION SUPPORT CENTRE
+
+const submitTicketButton = document.getElementById("submit-ticket-button");
+
+async function loadSupportTickets() {
+    const ticketList = document.getElementById("support-ticket-list");
+
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+        ticketList.textContent = "Please sign in to view your requests.";
+        return;
+    }
+
+    const { data: tickets, error } = await supabaseClient
+        .from("support_tickets")
+        .select("id, category, subject, message, status, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        ticketList.textContent = "Unable to load support requests: " + error.message;
+        return;
+    }
+
+    ticketList.replaceChildren();
+
+    if (!tickets || tickets.length === 0) {
+        ticketList.textContent = "You have not submitted any support requests yet.";
+        return;
+    }
+
+    tickets.forEach(ticket => {
+        const card = document.createElement("div");
+        card.className = "dashboard-card";
+
+        const heading = document.createElement("h4");
+        heading.textContent = ticket.subject;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + ticket.category;
+
+        const message = document.createElement("p");
+        message.textContent = ticket.message;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + ticket.status;
+
+        const date = document.createElement("small");
+        date.textContent = "Submitted: " +
+            new Date(ticket.created_at).toLocaleString();
+
+        card.append(heading, category, message, status, date);
+        ticketList.appendChild(card);
+    });
+}
+
+submitTicketButton.addEventListener("click", async () => {
+    const category = document.getElementById("support-category").value;
+    const subject = document.getElementById("support-subject").value.trim();
+    const message = document.getElementById("support-message").value.trim();
+    const feedback = document.getElementById("support-message-status");
+
+    if (subject.length < 3) {
+        feedback.textContent = "Subject must contain at least 3 characters.";
+        return;
+    }
+
+    if (message.length < 10) {
+        feedback.textContent = "Please describe your issue in at least 10 characters.";
+        return;
+    }
+
+    submitTicketButton.disabled = true;
+    feedback.textContent = "Submitting your support request...";
+
+    try {
+        const { data: userData, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError || !userData.user) {
+            throw new Error("Please sign in again before submitting.");
+        }
+
+        const { error } = await supabaseClient
+            .from("support_tickets")
+            .insert({
+                user_id: userData.user.id,
+                category: category,
+                subject: subject,
+                message: message
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        feedback.textContent = "Your support request was submitted successfully!";
+
+        document.getElementById("support-subject").value = "";
+        document.getElementById("support-message").value = "";
+
+        await loadSupportTickets();
+
+    } catch (error) {
+        feedback.textContent = "Submission failed: " + error.message;
+    } finally {
+        submitTicketButton.disabled = false;
+    }
+});
+
+loadSupportTickets();
 checkUser();
 
     document.getElementById("logout-button").addEventListener("click", async () => {
