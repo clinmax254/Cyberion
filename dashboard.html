@@ -360,12 +360,53 @@
         </section>
 
 
-        <section id="security" class="dashboard-section">
-            <h2>Account Security</h2>
-            <p class="muted">
-                Security management tools will be introduced here.
-            </p>
-        </section>
+       <section id="security" class="dashboard-section">
+    <h2>Account Security</h2>
+
+    <p class="muted">
+        Protect your CYBERION account by updating your password.
+    </p>
+
+    <div class="dashboard-card">
+
+        <label for="current-password">Current Password</label>
+        <input
+            type="password"
+            id="current-password"
+            placeholder="Enter current password"
+            autocomplete="current-password"
+        >
+
+        <br><br>
+
+        <label for="new-password">New Password</label>
+        <input
+            type="password"
+            id="new-password"
+            placeholder="Enter new password"
+            autocomplete="new-password"
+        >
+
+        <br><br>
+
+        <label for="confirm-new-password">Confirm New Password</label>
+        <input
+            type="password"
+            id="confirm-new-password"
+            placeholder="Confirm new password"
+            autocomplete="new-password"
+        >
+
+        <br><br>
+
+        <button type="button" id="change-password-button">
+            Update Password
+        </button>
+
+        <p id="security-message" class="muted"></p>
+
+    </div>
+</section>
 
 
         <section id="support" class="dashboard-section">
@@ -422,7 +463,80 @@ document.getElementById("save-profile-button").addEventListener("click", async (
 
     message.textContent = "Your profile has been updated successfully!";
 });
-    checkUser();
+ document.getElementById("change-password-button").addEventListener("click", async () => {
+    const currentPassword = document.getElementById("current-password").value;
+    const newPassword = document.getElementById("new-password").value;
+    const confirmPassword = document.getElementById("confirm-new-password").value;
+    const message = document.getElementById("security-message");
+    const button = document.getElementById("change-password-button");
+
+    message.textContent = "";
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+        message.textContent = "Please complete all password fields.";
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        message.textContent = "Your new password must contain at least 8 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "The new passwords do not match.";
+        return;
+    }
+
+    if (currentPassword === newPassword) {
+        message.textContent = "Choose a different password from your current one.";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Verifying your current password...";
+
+    try {
+        const { data, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError || !data.user?.email) {
+            throw new Error("Unable to verify your account. Please sign in again.");
+        }
+
+        const { error: verifyError } =
+            await supabaseClient.auth.signInWithPassword({
+                email: data.user.email,
+                password: currentPassword
+            });
+
+        if (verifyError) {
+            throw new Error("Your current password is incorrect.");
+        }
+
+        message.textContent = "Updating your password...";
+
+        const { error: updateError } =
+            await supabaseClient.auth.updateUser({
+                password: newPassword
+            });
+
+        if (updateError) {
+            throw updateError;
+        }
+
+        message.textContent = "Your password has been changed successfully!";
+
+        document.getElementById("current-password").value = "";
+        document.getElementById("new-password").value = "";
+        document.getElementById("confirm-new-password").value = "";
+
+    } catch (error) {
+        message.textContent = error.message;
+    } finally {
+        button.disabled = false;
+    }
+});  
+checkUser();
 
     document.getElementById("logout-button").addEventListener("click", async () => {
         const { error } = await supabaseClient.auth.signOut();
