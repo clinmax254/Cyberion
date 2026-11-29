@@ -3,24 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CYBERION | Login</title>
+    <meta name="theme-color" content="#050914">
+
+    <title>CYBERION | Account Access</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="login-container">
-    <h1>CYBERION</h1>
-    <p>Welcome Back</p>
 
-    <form>
-        <input type="email" placeholder="Email Address" required>
+<body class="auth-page">
 
-        <input type="password" placeholder="Password" required>
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">
+                CYBER<span>ION</span>
+            </a>
 
-        <button type="submit">LOGIN</button>
-    </form>
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+        </nav>
+    </header>
 
-    <p>Don't have an account? <a href="register.html">Register</a></p>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <main class="auth-main">
+
+        <div class="auth-decoration">
+            <span class="auth-orbit auth-orbit-one"></span>
+            <span class="auth-orbit auth-orbit-two"></span>
+        </div>
+
+
+        <section class="auth-card">
+
+            <a href="index.html" class="auth-logo">
+                CYBER<span>ION</span>
+            </a>
+
+            <p class="eyebrow">SECURE ACCOUNT ACCESS</p>
+
+            <h1 id="auth-heading">Welcome Back</h1>
+
+            <p class="auth-description" id="auth-description">
+                Sign in to access your CYBERION account.
+            </p>
+
+
+            <div id="auth-message"
+                 class="auth-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+
+            <!-- LOGIN FORM -->
+            <form id="login-form">
+
+                <label for="login-email">Email Address</label>
+
+                <input
+                    id="login-email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="login-password">Password</label>
+
+                <input
+                    id="login-password"
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit"
+                        id="login-button"
+                        class="btn btn-primary auth-submit">
+                    Sign In
+                </button>
+
+                <button type="button"
+                        id="forgot-password-button"
+                        class="text-button">
+                    Forgot your password?
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button type="button"
+                            id="show-register-button"
+                            class="text-button">
+                        Create Account
+                    </button>
+                </p>
+
+            </form>
+
+
+            <!-- REGISTRATION FORM -->
+            <form id="register-form" hidden>
+
+                <label for="register-name">Full Name</label>
+
+                <input
+                    id="register-name"
+                    type="text"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="register-email">Email Address</label>
+
+                <input
+                    id="register-email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="register-password">Create Password</label>
+
+                <input
+                    id="register-password"
+                    type="password"
+                    name="password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirm-password">Confirm Password</label>
+
+                <input
+                    id="confirm-password"
+                    type="password"
+                    name="confirmPassword"
+                    placeholder="Enter password again"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit"
+                        id="register-button"
+                        class="btn btn-primary auth-submit">
+                    Create Account
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button"
+                            id="show-login-button"
+                            class="text-button">
+                        Sign In
+                    </button>
+                </p>
+
+            </form>
+
+
+            <!-- PASSWORD RECOVERY FORM -->
+            <form id="recovery-form" hidden>
+
+                <label for="recovery-email">Email Address</label>
+
+                <input
+                    id="recovery-email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+
+                <button type="submit"
+                        id="recovery-button"
+                        class="btn btn-primary auth-submit">
+                    Send Recovery Email
+                </button>
+
+                <p class="auth-switch">
+                    Remembered your password?
+                    <button type="button"
+                            id="back-to-login-button"
+                            class="text-button">
+                        Sign In
+                    </button>
+                </p>
+
+            </form>
+
+            <p class="auth-footer">
+                CYBERION — Engineering the Digital Future
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>

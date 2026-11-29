@@ -1,494 +1,656 @@
+/* =========================================
+   CYBERION — GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg: #050914;
+    --bg-secondary: #0a1224;
+    --card: #0d1930;
+    --blue: #087cff;
+    --blue-light: #39a9ff;
+    --cyan: #00d9ff;
+    --text: #f4f8ff;
+    --muted: #9aaac2;
+    --border: rgba(66, 151, 255, 0.2);
+    --shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #050b14;
-    color: #ffffff;
-    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
 }
 
-.navbar {
-    width: 100%;
-    padding: 24px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #1a2d44;
+[hidden] {
+    display: none !important;
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 5px;
-}
-
-.nav-links {
-    display: flex;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    gap: 30px;
-    font-size: 12px;
-}
-
-.nav-links a {
-    color: #9fb2c7;
+a {
+    color: inherit;
     text-decoration: none;
-    font-size: 13px;
 }
 
-.nav-links a:hover {
-    color: #ffffff;
+button,
+input,
+textarea {
+    font: inherit;
 }
 
-.hero {
-    max-width: 1200px;
-    margin: auto;
-    min-height: 650px;
-    padding: 100px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+button {
+    cursor: pointer;
 }
 
-.hero-content {
-    max-width: 650px;
+img {
+    max-width: 100%;
+    display: block;
 }
 
-.tagline {
-    color: #6f91b5;
-    font-size: 13px;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
+.container {
+    width: min(1150px, 90%);
+    margin: 0 auto;
 }
 
-.hero h1 {
-    font-size: 68px;
-    line-height: 0.95;
-    letter-spacing: -2px;
-}
-
-.hero h1 span {
-    color: #6f91b5;
-}
-
-.description {
-    max-width: 600px;
-    margin-top: 30px;
-    color: #9fb2c7;
-    line-height: 1.8;
-}
-
-.buttons {
-    display: flex;
-    gap: 15px;
-    margin-top: 35px;
-}
-
-.btn {
-    padding: 14px 24px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.primary {
-    background: #ffffff;
-    color: #050b14;
-}
-
-.secondary {
-    border: 1px solid #334b66;
-    color: #ffffff;
-}
-
-.hero-panel {
-    width: 280px;
-    min-height: 330px;
-    border: 1px solid #263e58;
-    background: #081321;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.security-circle {
-    width: 130px;
-    height: 130px;
-    border: 1px solid #4b6d91;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 25px;
-}
-
-.shield {
-    font-size: 42px;
-}
-
-.hero-panel p {
-    color: #6f91b5;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.hero-panel h3 {
-    margin-top: 8px;
-    font-size: 24px;
-}
-
-.hero-panel span {
-    margin-top: 8px;
-    color: #70869d;
-    font-size: 10px;
-}
-
-.services {
-    max-width: 1200px;
-    margin: auto;
-    padding: 70px 60px 100px;
+section {
+    padding: 90px 0;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 50px;
+    max-width: 700px;
+    margin: 0 auto 45px;
 }
 
-.section-heading p {
-    color: #6f91b5;
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-.section-heading h2 {
-    margin-top: 12px;
-    font-size: 36px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.card {
-    min-height: 260px;
-    padding: 35px;
-    background: #081321;
-    border: 1px solid #1c344e;
-    transition: 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #6f91b5;
-}
-
-.icon {
-    color: #6f91b5;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-.card h3 {
-    font-size: 22px;
+.section-heading h2,
+.section-title {
+    font-size: clamp(28px, 4vw, 42px);
     margin-bottom: 15px;
 }
 
-.card p {
-    color: #8fa3b8;
-    line-height: 1.7;
-    font-size: 14px;
+.section-heading p {
+    color: var(--muted);
 }
 
-footer {
-    text-align: center;
-    padding: 30px;
-    border-top: 1px solid #1a2d44;
-    color: #60758c;
-    font-size: 12px;
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5, 9, 20, 0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
 }
 
-@media (max-width: 800px) {
-    .navbar {
-        padding: 20px;
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero {
-        padding: 70px 25px;
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 50px;
-    }
-
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .hero-panel {
-        width: 100%;
-    }
-
-    .buttons {
-        flex-direction: column;
-    }
-
-    .btn {
-        text-align: center;
-    }
-
-    .services {
-        padding: 50px 25px 80px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-/* CYBERION ABOUT AND CONTACT SECTIONS */
-
-#about,
-#contact {
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 40px;
-    background: rgba(20, 30, 50, 0.85);
-    border: 1px solid rgba(0, 200, 255, 0.3);
-    border-radius: 15px;
-    line-height: 1.8;
-}
-
-#about h2,
-#contact h2 {
-    color: #00d9ff;
-    margin-bottom: 20px;
-    font-size: 28px;
-}
-
-#about p,
-#contact p {
-    color: #d0dbea;
-    font-size: 16px;
-}
-
-#contact {
-    text-align: center;
-}
-
-/* CYBERION SECURITY DASHBOARD */
-
-.dashboard {
-    padding: 60px 8%;
-    background: #080f1e;
-}
-
-.dashboard-heading {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.dashboard-heading p {
-    color: #00d9ff;
+.logo {
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 900;
     letter-spacing: 3px;
-    font-size: 13px;
 }
 
-.dashboard-heading h2 {
+.logo span {
+    color: var(--blue-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--blue-light);
+}
+
+.nav-links .nav-login,
+.back-link {
+    border: 1px solid var(--blue);
+    padding: 9px 18px;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 22px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 40%, rgba(0, 110, 255, 0.18), transparent 35%),
+        linear-gradient(135deg, #050914, #09152c);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.hero-content h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span,
+.highlight {
+    color: var(--blue-light);
+}
+
+.hero-content p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hero-panel h3 {
+    font-size: 18px;
+    color: var(--cyan);
+}
+
+.hero-orbit,
+.auth-orbit {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 8%;
+    top: 20%;
+    border: 1px solid rgba(0, 140, 255, 0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 60px rgba(0, 110, 255, 0.08),
+        inset 0 0 60px rgba(0, 110, 255, 0.08);
+    pointer-events: none;
+}
+
+.hero-orbit::before,
+.auth-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px solid rgba(0, 200, 255, 0.2);
+    border-radius: 50%;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn,
+.auth-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blue), #0052c9);
     color: white;
-    font-size: 32px;
-    margin: 15px 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 13px 25px;
+    font-weight: 700;
+    transition: 0.25s;
 }
 
-.dashboard-heading span {
-    color: #9aa9bd;
+.btn:hover,
+.auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 124, 255, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue-light);
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro-section {
+    background: var(--bg-secondary);
+    text-align: center;
+}
+
+.intro-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.intro-content p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* =========================================
+   SERVICES
+========================================= */
+
+.services-section {
+    background: var(--bg);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+    box-shadow: var(--shadow);
+}
+
+.service-card h3 {
+    color: var(--blue-light);
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-section {
+    background: var(--bg-secondary);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-section {
+    background: var(--bg);
+}
+
+.contact-content {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-content p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   USER DASHBOARD
+========================================= */
+
+.user-dashboard {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+}
+
+.dashboard-header {
+    margin-bottom: 35px;
+}
+
+.dashboard-header p {
+    color: var(--muted);
 }
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 .dashboard-card {
-    background: #111d32;
-    border: 1px solid rgba(0, 217, 255, 0.25);
-    border-radius: 12px;
-    padding: 30px;
-    transition: 0.3s;
-}
-
-.dashboard-card:hover {
-    border-color: #00d9ff;
-    transform: translateY(-5px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
 }
 
 .dashboard-card h3 {
-    color: white;
-    margin-bottom: 15px;
+    color: var(--blue-light);
+    margin-bottom: 10px;
 }
 
-.dashboard-card p {
-    color: #aab8ca;
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    background: #030711;
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.dashboard-card .status-online {
-    color: #00e676;
-    font-weight: bold;
+/* =========================================
+   LOGIN AND REGISTRATION PAGES
+========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 110, 255, 0.15), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(0, 200, 255, 0.1), transparent 30%),
+        var(--bg);
 }
 
-@media (max-width: 800px) {
+.auth-main {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 55px 20px;
+    overflow: hidden;
+}
+
+.auth-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.auth-card {
+    width: min(460px, 100%);
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    background: rgba(10, 20, 40, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.auth-logo {
+    text-align: center;
+    color: var(--blue-light);
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth-heading {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-card input {
+    width: 100%;
+    background: #070f20;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+.auth-card input:focus {
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(8, 124, 255, 0.12);
+}
+
+.auth-card input::placeholder {
+    color: #788ba8;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 5px;
+    padding: 14px;
+}
+
+.text-button {
+    background: transparent;
+    border: none;
+    color: var(--blue-light);
+    font-size: 13px;
+    text-align: right;
+}
+
+.text-button:hover,
+.auth-switch a:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+}
+
+.auth-switch {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.auth-switch a {
+    color: var(--blue-light);
+    font-weight: 700;
+}
+
+.auth-message {
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: rgba(8, 124, 255, 0.1);
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.auth-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .services-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-orbit {
+        right: -120px;
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: #071020;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 7px 0;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .services-grid,
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
 
-    .dashboard-heading h2 {
-        font-size: 26px;
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-orbit {
+        width: 250px;
+        height: 250px;
+        right: -120px;
     }
 }
-/* CYBERION LOGIN PAGE */
 
-.login-container {
-    width: 90%;
-    max-width: 420px;
-    margin: 80px auto;
-    padding: 40px;
-    background: #101827;
-    border: 1px solid #00aaff;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 0 25px rgba(0, 170, 255, 0.2);
+@media (max-width: 380px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .auth-heading {
+        font-size: 25px;
+    }
 }
 
-.login-container h1 {
-    color: #00aaff;
-    font-size: 32px;
-    letter-spacing: 3px;
-}
-
-.login-container p {
-    color: #ffffff;
-    margin-bottom: 25px;
-}
-
-.login-container input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 18px;
-    background: #1b2638;
-    border: 1px solid #34445c;
-    border-radius: 7px;
-    color: white;
-    box-sizing: border-box;
-}
-
-.login-container button {
-    width: 100%;
-    padding: 14px;
-    background: #007bff;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.login-container button:hover {
-    background: #00aaff;
-    box-shadow: 0 0 15px #00aaff;
-}
-
-.login-container a {
-    color: #00aaff;
-    text-decoration: none;
-}
-
-/* CYBERION LOGIN SYSTEM */
-.auth-container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #080d1a;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-.auth-box {
-    width: 350px;
-    padding: 35px;
-    background: #111a2e;
-    border: 1px solid #00d9ff;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 0 25px rgba(0, 217, 255, 0.2);
-}
-
-.auth-box h2 {
-    color: #00d9ff;
-}
-
-.auth-box input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    box-sizing: border-box;
-    border: 1px solid #263957;
-    border-radius: 7px;
-    background: #080d1a;
-    color: white;
-}
-
-.auth-box button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 12px;
-    background: #00d9ff;
-    color: #080d1a;
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.auth-box a {
-    color: #00d9ff;
-}
-/* CYBERION LOGIN POPUP FIX */
-
-.auth-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.9);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 99999;
-    overflow-y: auto;
-}
-
-.auth-box {
-    width: 90%;
-    max-width: 420px;
-    margin: 20px auto;
-    padding: 30px;
-    background: #111;
-    border-radius: 12px;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
